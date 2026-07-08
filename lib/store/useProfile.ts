@@ -9,11 +9,19 @@ export const useProfile = create<UseProfile>((set) => ({
     set({ status: "loading" });
     const user = await auth();
     if (user.error) {
+      console.log(user);
       set({ status: "notauth" });
       set({ profile: null });
     } else {
       set({ status: "auth" });
       set({ profile: user.data });
+    }
+  },
+  async setUser(user) {
+    if (user) {
+      set({ profile: user, status: "auth" });
+    } else {
+      set({ profile: user, status: "notauth" });
     }
   },
 }));

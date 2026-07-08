@@ -17,7 +17,9 @@ export default function CategoriesChannel() {
             key={index}>
             <button
               className="relative z-10 w-full text-center"
-              onClick={() => setCategory(index)}>
+              onClick={() =>
+                setCategory(index as keyof typeof CATEGORIES_CHANNEL)
+              }>
               {text}
             </button>
           </li>
@@ -28,6 +30,7 @@ export default function CategoriesChannel() {
           left: `${category * itemWidthPercent}%`,
           width: `${itemWidthPercent}%`,
         }}
+        aria-hidden
         className="absolute inset-y-0 bg-primary rounded-full transition-all duration-500 "></div>
     </div>
   );

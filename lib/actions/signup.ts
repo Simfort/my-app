@@ -22,9 +22,6 @@ export async function signup(
     if (!~email.indexOf(".", email.indexOf("@") + 1)) {
       return { data, errorType: 3, success: false };
     }
-    if (!email) {
-      return { data, errorType: 1, success: false };
-    }
 
     const apiUrl = check_NEXT_PUBLIC_API_URL();
     const response = await fetch(`${apiUrl}/user/signup`, {
@@ -48,8 +45,9 @@ export async function signup(
           email,
         },
       };
+    } else if (response.status === 409) {
+      return { errorType: 7, success: false, data };
     }
-
     return { errorType: 5, success: false, data };
   } catch (error) {
     console.error(error);
